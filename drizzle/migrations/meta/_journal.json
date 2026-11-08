@@ -15,6 +15,13 @@
       "when": 1792655665393,
       "tag": "0001_attempt_submission_token",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794133169924,
+      "tag": "0002_allow_negative_test_scores",
+      "breakpoints": true
     }
   ]
 }

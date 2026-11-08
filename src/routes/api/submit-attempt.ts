@@ -162,11 +162,13 @@ export const Route = createFileRoute("/api/submit-attempt")({
           if (grade?.is_correct === true) correct++;
           else if (grade?.is_correct === false) wrong++;
         }
-        const score = Math.min(
-          body.total_questions * positive,
-          correct * positive - wrong * negative,
-        );
         const maxScore = body.total_questions * positive;
+        // Negative totals are legitimate (e.g. JEE Main −1 per wrong answer);
+        // clamp to [−max, max] to match the stored-row constraint.
+        const score = Math.max(
+          -maxScore,
+          Math.min(maxScore, correct * positive - wrong * negative),
+        );
 
         // Subject breakdown from the graded rows is not available without the
         // question subjects; store an empty breakdown rather than trusting the
