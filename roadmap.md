@@ -5,7 +5,8 @@
 - [x] Mock-test catalog now renders only from database configs; exams without a linked bank show "Not available yet" and can never launch
 - [x] Repair question-bank retrieval/validation: no cross-subject/exam substitution, no fake counts, dedupe
 - [x] Full-length readiness gate: exact paper or disabled with specific shortage report; shorter tests only explicit+labelled
-- [ ] Fix JEE Main "75 available" vs MCQ/numerical split mismatch at the query/config level (preflight vs assembly diversity gap remains)
+- [x] Fix JEE Main "75 available" vs MCQ/numerical split mismatch (shared per-type pools, 39 numerical questions added, negative scores now save)
+- [ ] Fill remaining banks: NEET Botany/Zoology, BITSAT English & LR, COMEDK/EAMCET/MHT CET full-length depth
 - [x] Server-authoritative grading per exam config; idempotent submissions via /api/submit-attempt + submission_token (verified: retry returns duplicate, no double XP); score ≤ max
 - [x] AI explanation endpoint audited: Gemini default with sanitized errors; no runtime 404 evidence; score unaffected
 - [ ] Exam-by-exam verification suite for all 14 exams (automated + representative E2E)
