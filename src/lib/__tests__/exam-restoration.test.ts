@@ -111,7 +111,8 @@ describe("paper readiness and no cross-subject substitution", () => {
     bank.rows = ["Physics", "Chemistry", "Mathematics"].flatMap((s) => Array.from({ length: 25 }, (_, i) => row(s, i)));
     const report = await checkAvailability({ ...config, examKey: "jee-main", totalQuestions: 75, subjectDistribution: config.subjectDistribution.map((s) => ({ ...s, count: 25 })) }, { difficulty: "mixed" });
     expect(report.ready).toBe(false);
-    expect(report.reason).toContain("MCQ and numerical split");
+    expect(report.reason).toContain("question-type split");
+    expect(report.reason).toContain("Physics needs 5 numerical");
   });
   it("blocks generic JEE Advanced until section marking is configured", async () => {
     bank.rows = config.subjectDistribution.flatMap((s) => [row(s.name, 0), row(s.name, 1)]);
