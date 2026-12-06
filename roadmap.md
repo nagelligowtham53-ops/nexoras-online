@@ -1,5 +1,19 @@
 # Roadmap
 
+## Nexoras 2.0 — all twelve modules in tested stages
+- [x] Read the complete upgrade brief and confirm staged delivery of all modules
+- [x] Audit routes, existing tools, navigation, profile and dashboard
+- [x] Inspect live database schema, ownership policies and storage availability
+- [ ] Complete AI/backend/security audit (independent audit running)
+- [ ] Present consolidated architecture audit and implementation plan for review
+- [ ] Phase 2: unified editable student profile/onboarding, navigation, truthful dashboard, shared activity foundation and free-access consistency
+- [ ] Phase 3: persistent personalized AI Mentor, advanced Mock Interview and evidence-based Learning Intelligence
+- [ ] Phase 4: saved Career Roadmaps, privacy-controlled Portfolio publishing and Coding Lab with isolated execution only
+- [ ] Phase 5: private Study Materials, source-verified College Intelligence and authentic Opportunities with application tracking
+- [ ] Phase 6: cross-module Achievements, tested Voice Assistant and real-record Performance Analytics
+- [ ] Phase 7: integrated acceptance flows, two-account privacy tests, existing-feature regressions, mobile/accessibility/performance checks and release report
+- [ ] Resolve external dependencies before enabling affected flows: isolated code execution provider, verified college/opportunity datasets, and any unavailable voice service
+
 ## Complete all-exam engine repair (uploaded spec, Oct 17 2026)
 - [x] Audit all 14 exam configs, readiness validation, bank queries, generation, sessions, scoring, explanations, tests
 - [x] Mock-test catalog now renders only from database configs; exams without a linked bank show "Not available yet" and can never launch
