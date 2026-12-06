@@ -1,4 +1,3 @@
-import { authedFetch } from "@/lib/authed-fetch";
 
 export type SubjectStat = { subject: string; correct: number; total: number };
 
@@ -32,34 +31,7 @@ const BADGES: { key: string; name: string; description: string }[] = [
 
 export const ALL_BADGES = BADGES;
 
-export async function recordAttemptAndAwardXP(_userId: string, attempt: AttemptInput) {
-  // All scoring, XP, streak, and badge logic runs server-side in
-  // /api/record-attempt using the service role. The client only ships
-  // raw attempt counts; the server validates and recomputes everything.
-  const res = await authedFetch("/api/record-attempt", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      exam_key: attempt.exam_key,
-      exam_name: attempt.exam_name,
-      total_questions: attempt.total_questions,
-      attempted: attempt.attempted,
-      correct: attempt.correct,
-      wrong: attempt.wrong,
-      duration_seconds: attempt.duration_seconds,
-      subject_breakdown: attempt.subject_breakdown,
-    }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ error: "Failed to record attempt" }));
-    throw new Error(err.error ?? "Failed to record attempt");
-  }
-  return (await res.json()) as {
-    earnedXp: number;
-    newXp: number;
-    newStreak: number;
-    newBadges: { key: string; name: string; description: string }[];
-    score: number;
-    max_score: number;
-  };
+/** @deprecated Submit question IDs and selected answers through /api/submit-attempt. */
+export async function recordAttemptAndAwardXP(_userId: string, _attempt: AttemptInput): Promise<never> {
+  throw new Error("Client-computed results cannot be saved. Submit the selected answers from the test results page.");
 }

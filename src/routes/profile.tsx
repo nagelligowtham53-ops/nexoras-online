@@ -1,100 +1,38 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { PageShell, PageHeader } from "@/components/PageShell";
 import { RequireAuth } from "@/components/RequireAuth";
+import { StudentProfileForm } from "@/components/StudentProfileForm";
 import { Button } from "@/components/ui/button";
-import { Mail, LogOut, Loader2 } from "lucide-react";
+import { LogOut, Loader2, RefreshCw } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
-import { supabase } from "@/integrations/supabase/client";
-import { toast } from "sonner";
+import { useStudentWorkspace } from "@/hooks/useStudentWorkspace";
+import { studentDefaults } from "@/lib/student-defaults";
 
 export const Route = createFileRoute("/profile")({
   head: () => ({ meta: [
-      { name: "description", content: "Manage your Nexoras student profile and account details." },
-      { property: "og:title", content: "Profile — Nexoras" },
-      { property: "og:description", content: "Manage your Nexoras student profile and account details." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },{ title: "Profile — Nexoras" }] }),
-  component: () => (
-    <RequireAuth>
-      <Profile />
-    </RequireAuth>
-  ),
+    { title: "Student Profile — Nexoras" },
+    { name: "description", content: "Manage your private Nexoras student profile, learning interests and career goals." },
+    { property: "og:title", content: "Student Profile — Nexoras" },
+    { property: "og:description", content: "Your learning preferences, skills and goals in one private student profile." },
+    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
+  ] }),
+  component: () => <RequireAuth><Profile /></RequireAuth>,
 });
 
 function Profile() {
   const { user, signOut } = useAuth();
   const navigate = useNavigate();
-  const [fullName, setFullName] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  useEffect(() => {
-    if (!user) return;
-    (async () => {
-      const { data } = await supabase.from("profiles").select("full_name").eq("id", user.id).maybeSingle();
-      setFullName(data?.full_name ?? (user.user_metadata?.full_name as string) ?? "");
-      setLoading(false);
-    })();
-  }, [user]);
-
-  async function save() {
-    if (!user) return;
-    setSaving(true);
-    const { error } = await supabase
-      .from("profiles")
-      .upsert({ id: user.id, full_name: fullName.trim().slice(0, 80) });
-    setSaving(false);
-    if (error) toast.error(error.message);
-    else toast.success("Profile updated");
-  }
-
-  async function handleSignOut() {
-    await signOut();
-    toast.success("Signed out");
-    navigate({ to: "/" });
-  }
-
-  return (
-    <PageShell>
-      <PageHeader eyebrow="Your profile" title={fullName || user?.email || "Your account"} description="Manage your Nexoras account." />
-      <section className="mx-auto grid max-w-5xl gap-6 px-4 py-12 lg:grid-cols-3 lg:px-8">
-        <div className="glass space-y-3 rounded-2xl p-6 lg:col-span-1">
-          <div className="mx-auto flex h-24 w-24 items-center justify-center rounded-full bg-gradient-primary text-2xl font-bold text-primary-foreground shadow-glow">
-            {(fullName || user?.email || "?").charAt(0).toUpperCase()}
-          </div>
-          <p className="text-center font-display text-lg font-semibold">{fullName || "Student"}</p>
-          <div className="space-y-2 pt-2 text-sm text-muted-foreground">
-            <p className="flex items-center gap-2"><Mail className="h-4 w-4" /> {user?.email}</p>
-          </div>
-          <Button onClick={handleSignOut} variant="outline" className="w-full">
-            <LogOut className="h-4 w-4" /> Sign out
-          </Button>
-        </div>
-        <div className="space-y-6 lg:col-span-2">
-          <div className="glass rounded-2xl p-6">
-            <h2 className="font-display text-lg font-semibold">Account settings</h2>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <label className="block text-sm">
-                <span className="font-medium">Display name</span>
-                <input
-                  value={fullName}
-                  onChange={(e) => setFullName(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-border bg-secondary/40 px-3 py-2 text-sm focus:outline-none focus:ring-1 focus:ring-ring"
-                />
-              </label>
-              <label className="block text-sm">
-                <span className="font-medium">Email</span>
-                <input value={user?.email ?? ""} disabled className="mt-1 w-full rounded-md border border-border bg-secondary/20 px-3 py-2 text-sm text-muted-foreground" />
-              </label>
-            </div>
-            <Button onClick={save} disabled={saving || loading} className="mt-5 bg-gradient-primary text-primary-foreground shadow-glow">
-              {saving && <Loader2 className="h-4 w-4 animate-spin" />}
-              {saving ? "Saving…" : "Save changes"}
-            </Button>
-          </div>
-        </div>
-      </section>
-    </PageShell>
-  );
+  const workspace = useStudentWorkspace();
+  const data = workspace.data;
+  const name = data?.fullName || String(user?.user_metadata?.['full_name'] ?? "");
+  return <PageShell>
+    <PageHeader eyebrow="Private student profile" title={name || "Your profile"} />
+    <section className="mx-auto max-w-4xl px-4 py-10 lg:px-8">
+      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
+        <div className="min-w-0"><p className="break-all text-sm text-muted-foreground">{user?.email}</p><p className="mt-1 text-sm font-medium text-accent">Free access</p></div>
+        <Button variant="outline" onClick={async () => { await signOut(); await navigate({ to: "/login", replace: true }); }}><LogOut className="h-4 w-4" /> Sign out</Button>
+      </div>
+      {workspace.isPending ? <p role="status" className="flex items-center gap-2"><Loader2 className="h-4 w-4 animate-spin" /> Loading your profile…</p> : workspace.isError || !data ? <div role="alert"><p>Your profile could not be loaded.</p><Button variant="outline" className="mt-3" onClick={() => workspace.refetch()}><RefreshCw className="h-4 w-4" /> Retry</Button></div> : <StudentProfileForm key={user?.id} initial={studentDefaults(name, data.preferences)} />}
+    </section>
+  </PageShell>;
 }

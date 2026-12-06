@@ -1,7 +1,7 @@
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import {
-  Menu, X, Search, LogOut, User as UserIcon, ChevronDown,
+  Menu, X, LogOut, User as UserIcon, ChevronDown,
   GraduationCap, FileText, Brain, Calculator, Briefcase, Target,
   Rocket, BookOpen, Trophy, Sparkles, Map, Cpu, MessageSquare,
   ListChecks, LayoutDashboard, Presentation,
@@ -27,22 +27,24 @@ const NAV: NavEntry[] = [
   { kind: "link", to: "/", label: "Home" },
   {
     kind: "menu",
-    label: "Features",
+    label: "Workspace",
     items: [
       { to: "/tools", label: "All Features", desc: "Every tool Nexoras offers", icon: Sparkles },
       { to: "/dashboard", label: "Dashboard", desc: "Your personal study OS", icon: LayoutDashboard },
-      { to: "/chat", label: "AI Chat", desc: "Ask anything, instantly", icon: MessageSquare },
+      { to: "/chat", label: "AI Mentor", desc: "Learning and career questions", icon: MessageSquare },
+      { to: "/profile", label: "Student Profile", desc: "Your learning preferences", icon: GraduationCap },
+      { to: "/settings", label: "Settings", desc: "Account and security", icon: ListChecks },
       { to: "/courses", label: "Courses", desc: "Curated learning tracks", icon: BookOpen },
       { to: "/achievements", label: "Achievements", desc: "Streaks, XP and badges", icon: Trophy },
     ],
   },
   {
     kind: "menu",
-    label: "Exams",
+    label: "Study Centre",
     items: [
       { to: "/crack-jee", label: "Crack JEE", desc: "Full JEE prep program", icon: Rocket },
       { to: "/mock-tests", label: "JEE Main", desc: "Full-length mock tests", icon: ListChecks },
-      { to: "/mock-tests", label: "JEE Advanced", desc: "Adv. pattern simulation", icon: ListChecks },
+      { to: "/mock-tests", label: "Exam availability", desc: "Patterns and question-bank readiness", icon: ListChecks },
       { to: "/competitive-exams", label: "EAMCET", desc: "AP/TS state engineering", icon: GraduationCap },
       { to: "/competitive-exams", label: "MHT CET", desc: "Maharashtra CET prep", icon: GraduationCap },
       { to: "/competitive-exams", label: "BITSAT", desc: "BITS entrance prep", icon: GraduationCap },
@@ -66,7 +68,7 @@ const NAV: NavEntry[] = [
   },
   {
     kind: "menu",
-    label: "Careers",
+    label: "Career Hub",
     items: [
       { to: "/roadmaps", label: "Career Roadmaps", desc: "Step-by-step career paths", icon: Map },
       { to: "/future-careers", label: "Future AI Careers", desc: "Tomorrow's top roles", icon: Sparkles },
@@ -91,7 +93,7 @@ export function Navbar() {
   async function handleSignOut() {
     await signOut();
     toast.success("Signed out");
-    navigate({ to: "/" });
+    navigate({ to: "/login", replace: true });
   }
 
   useEffect(() => {
@@ -133,7 +135,7 @@ export function Navbar() {
                     onMouseEnter={() => setActiveMenu(entry.label)}
                     onMouseLeave={() => setActiveMenu(null)}
                   >
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => setActiveMenu(isOpen ? null : entry.label)}
                       className={cn(
@@ -144,7 +146,7 @@ export function Navbar() {
                     >
                       {entry.label}
                       <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", isOpen && "rotate-180")} />
-                    </button>
+                    </Button>
                     {isOpen && (
                       <div className="absolute left-1/2 top-full z-50 w-[480px] -translate-x-1/2 pt-2">
                         <div className="glass-strong rounded-xl border border-border/60 p-2 shadow-elegant">
@@ -182,13 +184,7 @@ export function Navbar() {
           </div>
 
           <div className="flex items-center gap-2">
-            <div className="hidden xl:flex items-center gap-2 rounded-md border border-border bg-secondary/40 px-3 py-1.5 text-sm text-muted-foreground w-48">
-              <Search className="h-4 w-4" />
-              <input
-                placeholder="Search Nexoras…"
-                className="w-full bg-transparent placeholder:text-muted-foreground/70 focus:outline-none"
-              />
-            </div>
+            <Button asChild size="icon" variant="ghost" title="AI Mentor"><Link to="/chat" aria-label="Open AI Mentor"><MessageSquare className="h-4 w-4" /></Link></Button>
             <span className="hidden md:inline-flex items-center gap-1 rounded-full border border-accent/40 bg-accent/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-accent">
               <Sparkles className="h-3 w-3" /> 100% Free
             </span>
@@ -213,13 +209,13 @@ export function Navbar() {
                 </Link>
               </>
             )}
-            <button
+            <Button variant="ghost" size="icon"
               className="lg:hidden rounded-md p-2 text-muted-foreground hover:bg-secondary/60"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -242,14 +238,14 @@ export function Navbar() {
                 const isOpen = openMobile === entry.label;
                 return (
                   <div key={entry.label}>
-                    <button
+                    <Button variant="ghost"
                       type="button"
                       onClick={() => setOpenMobile(isOpen ? null : entry.label)}
                       className="flex w-full items-center justify-between rounded-md px-3 py-2 text-sm text-muted-foreground hover:bg-secondary/60 hover:text-foreground"
                     >
                       <span>{entry.label}</span>
                       <ChevronDown className={cn("h-4 w-4 transition-transform", isOpen && "rotate-180")} />
-                    </button>
+                    </Button>
                     {isOpen && (
                       <div className="ml-3 mt-1 grid gap-0.5 border-l border-border pl-3">
                         {entry.items.map((item) => (

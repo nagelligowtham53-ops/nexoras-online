@@ -35,10 +35,10 @@ const features = [
 ];
 
 const stats = [
-  { k: "120K+", v: "Students onboard" },
-  { k: "9.4/10", v: "Avg satisfaction" },
-  { k: "60+", v: "Universities" },
-  { k: "24/7", v: "AI assistance" },
+  { k: "Study", v: "Chapter practice" },
+  { k: "Prepare", v: "Mock interviews" },
+  { k: "Build", v: "Resumes and presentations" },
+  { k: "Free", v: "No paid subscription" },
 ];
 
 function Home() {
@@ -68,11 +68,11 @@ function Home() {
               </Link>
               <Link to="/dashboard">
                 <Button size="lg" variant="outline" className="border-border bg-secondary/40 backdrop-blur">
-                  View Live Demo
+                  Open dashboard
                 </Button>
               </Link>
             </div>
-            <p className="mt-4 text-xs text-muted-foreground">No credit card required • 14-day pro trial</p>
+            <p className="mt-4 text-xs text-muted-foreground">Free for everyone • No credit card required</p>
           </div>
 
           {/* Mock dashboard preview */}
@@ -80,11 +80,12 @@ function Home() {
             <div className="absolute inset-0 -z-10 bg-gradient-primary opacity-20 blur-3xl" />
             <div className="glass-strong rounded-2xl p-2 shadow-elegant">
               <div className="rounded-xl border border-border bg-background/60 p-6">
+                <p className="mb-4 text-xs text-muted-foreground">Example study day — not your recorded progress</p>
                 <div className="grid gap-4 sm:grid-cols-3">
                   {[
                     { icon: Calendar, label: "Today's Plan", value: "5 sessions" },
-                    { icon: Zap, label: "Focus streak", value: "12 days" },
-                    { icon: GraduationCap, label: "CGPA forecast", value: "8.7" },
+                    { icon: Zap, label: "Learning goal", value: "Daily practice" },
+                    { icon: GraduationCap, label: "Career task", value: "Resume review" },
                   ].map((s) => (
                     <div key={s.label} className="glass rounded-lg p-4">
                       <s.icon className="h-5 w-5 text-accent" />
@@ -114,9 +115,9 @@ function Home() {
                   <div className="glass rounded-lg p-4">
                     <p className="text-xs uppercase tracking-wider text-muted-foreground">AI Coach</p>
                     <p className="mt-3 text-sm leading-relaxed">
-                      You're 18% ahead of your weekly plan. Want me to add a mock test on Friday?
+                      Make room for focused practice and review in your next study plan.
                     </p>
-                    <Button size="sm" className="mt-4 w-full bg-gradient-primary text-primary-foreground">Yes, add it</Button>
+                    <Button asChild size="sm" className="mt-4 w-full bg-gradient-primary text-primary-foreground"><Link to="/tools">Open study planner</Link></Button>
                   </div>
                 </div>
               </div>
@@ -329,7 +330,7 @@ function Home() {
         </div>
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {[
-            { t: "Cracking JEE & engineering entrances", d: "Full-length mock tests for JEE Main, JEE Advanced, BITSAT, EAMCET and MHT CET, with AI question generation, negative marking, rank prediction and topic-wise analytics." },
+            { t: "Preparing for engineering entrances", d: "Database-backed chapter practice and mock tests, with recorded scores and review. Full-length papers are available only when the question bank meets the configured pattern." },
             { t: "Building your first resume", d: "Six polished templates, AI-rewritten bullets, ATS scoring against any job description, and one-click PDF export." },
             { t: "Preparing for placement interviews", d: "Mock interviews by role with AI feedback on structure, clarity, and depth — practice as many times as you want." },
             { t: "Planning your study week", d: "An AI planner that turns your subjects, deadlines, and energy patterns into a realistic weekly schedule that adapts when you fall behind." },
@@ -354,7 +355,7 @@ function Home() {
               ["Get measurable progress", "Real test scores, real ATS scores, real streaks — not vanity metrics."],
               ["Learn with AI, not despite it", "Our AI explains, rewrites, and quizzes — but the thinking stays yours."],
               ["Privacy by default", "Your notes, plans and resumes are yours. We don't sell your data."],
-              ["Free to start", "All core features are free forever. Pro unlocks heavier AI use and analytics."],
+              ["Free for everyone", "No paid subscription or credit card is required. AI availability is subject to service limits."],
               ["Built for Indian students", "Mock test patterns, exam coverage, and career roadmaps tuned to the Indian education landscape."],
             ].map(([t, d]) => (
               <li key={t} className="flex gap-3">
@@ -398,7 +399,7 @@ function Home() {
               Ready to <span className="text-gradient">level up</span>?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-              Join 120,000+ students already studying smarter with Nexoras.
+              Start your next study session, prepare for an interview, or build your resume with Nexoras.
             </p>
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <Link to="/signup">
@@ -407,11 +408,11 @@ function Home() {
                 </Button>
               </Link>
               <Link to="/pricing">
-                <Button size="lg" variant="outline">See pricing</Button>
+                <Button size="lg" variant="outline">Free access details</Button>
               </Link>
             </div>
             <ul className="mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs text-muted-foreground">
-              {["Free forever plan", "Cancel anytime", "No credit card"].map((x) => (
+              {["Free for everyone", "No subscription", "No credit card"].map((x) => (
                 <li key={x} className="inline-flex items-center gap-1"><Check className="h-3 w-3 text-accent" />{x}</li>
               ))}
             </ul>

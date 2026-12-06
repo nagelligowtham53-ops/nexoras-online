@@ -436,6 +436,48 @@ export type Database = {
         }
         Relationships: []
       }
+      learning_tasks: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          due_date: string | null
+          id: string
+          subject: string
+          title: string
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          subject?: string
+          title: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          subject?: string
+          title?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "learning_tasks_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       practice_answers: {
         Row: {
           awarded_marks: number
@@ -872,6 +914,69 @@ export type Database = {
             foreignKeyName: "referrals_referrer_user_id_fkey"
             columns: ["referrer_user_id"]
             isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      student_preferences: {
+        Row: {
+          academic_year: string
+          career_interests: string[]
+          course: string
+          created_at: string
+          education_level: string
+          experience_level: string
+          institution: string
+          long_term_goal: string
+          onboarding_status: string
+          preferred_language: string
+          skills: string[]
+          study_minutes: number
+          subjects: string[]
+          updated_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          academic_year?: string
+          career_interests?: string[]
+          course?: string
+          created_at?: string
+          education_level?: string
+          experience_level?: string
+          institution?: string
+          long_term_goal?: string
+          onboarding_status?: string
+          preferred_language?: string
+          skills?: string[]
+          study_minutes?: number
+          subjects?: string[]
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          academic_year?: string
+          career_interests?: string[]
+          course?: string
+          created_at?: string
+          education_level?: string
+          experience_level?: string
+          institution?: string
+          long_term_goal?: string
+          onboarding_status?: string
+          preferred_language?: string
+          skills?: string[]
+          study_minutes?: number
+          subjects?: string[]
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "student_preferences_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: true
             referencedRelation: "profiles"
             referencedColumns: ["id"]
           },
