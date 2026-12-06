@@ -10,6 +10,8 @@ import {
   GripVertical, Star, Printer, Share2, FileText, MessageSquare,
 } from "lucide-react";
 import { toast } from "sonner";
+import { useAuth } from "@/hooks/useAuth";
+import { accountStorageKey } from "@/lib/account-storage";
 
 export const Route = createFileRoute("/resume")({
   head: () => ({
@@ -110,6 +112,7 @@ const DEFAULT_CUST: Customization = { template: "modern", accent: "#6366f1", fon
 
 // ============ Page ============
 function ResumePage() {
+  const { user } = useAuth();
   const [data, setData] = useState<ResumeData>(DEFAULT_DATA);
   const [cust, setCust] = useState<Customization>(DEFAULT_CUST);
   const [tab, setTab] = useState<"templates" | "edit" | "ai">("edit");
@@ -117,6 +120,8 @@ function ResumePage() {
 
   // Load draft + share-link payload
   useEffect(() => {
+    setData(DEFAULT_DATA);
+    setCust(DEFAULT_CUST);
     try {
       // ?r=<base64 json> for shareable resume links
       const url = new URL(window.location.href);
@@ -127,16 +132,16 @@ function ResumePage() {
         if (decoded?.cust) setCust(decoded.cust);
         return;
       }
-      const d = localStorage.getItem("nexoras-resume-data");
-      const c = localStorage.getItem("nexoras-resume-cust");
+      const d = localStorage.getItem(accountStorageKey("nexoras-resume-data"));
+      const c = localStorage.getItem(accountStorageKey("nexoras-resume-cust"));
       if (d) setData(JSON.parse(d));
       if (c) setCust(JSON.parse(c));
     } catch { /* ignore */ }
-  }, []);
+  }, [user?.id]);
 
   function saveDraft() {
-    localStorage.setItem("nexoras-resume-data", JSON.stringify(data));
-    localStorage.setItem("nexoras-resume-cust", JSON.stringify(cust));
+    localStorage.setItem(accountStorageKey("nexoras-resume-data"), JSON.stringify(data));
+    localStorage.setItem(accountStorageKey("nexoras-resume-cust"), JSON.stringify(cust));
     toast.success("Draft saved locally");
   }
 

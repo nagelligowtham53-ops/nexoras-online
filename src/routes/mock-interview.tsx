@@ -10,6 +10,8 @@ import {
   BarChart3, Briefcase, Plane, MessagesSquare, Building2, Globe2, Cpu,
 } from "lucide-react";
 import { toast } from "sonner";
+import { accountStorageKey } from "@/lib/account-storage";
+import { useAuth } from "@/hooks/useAuth";
 
 export const Route = createFileRoute("/mock-interview")({
   head: () => ({
@@ -159,6 +161,7 @@ function getSR(): SR | null {
 }
 
 function MockInterviewPage() {
+  const { user } = useAuth();
   const [category, setCategory] = useState<Category>(CATEGORIES[0]);
   const [phase, setPhase] = useState<Phase>("setup");
   const [option, setOption] = useState<string>(CATEGORIES[0].options[0]);
@@ -172,6 +175,12 @@ function MockInterviewPage() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const srRef = useRef<SR | null>(null);
   const interimRef = useRef<string>("");
+
+  useEffect(() => {
+    srRef.current?.stop();
+    window.speechSynthesis?.cancel();
+    setPhase("setup"); setMessages([]); setFeedback(null); setInput(""); setListening(false);
+  }, [user?.id]);
 
   useEffect(() => {
     setVoiceSupported(getSR() !== null);
@@ -351,10 +360,10 @@ function MockInterviewPage() {
       setFeedback(parsed);
       setPhase("feedback");
       try {
-        const raw = localStorage.getItem(HISTORY_KEY);
+        const raw = localStorage.getItem(accountStorageKey(HISTORY_KEY));
         const arr = raw ? JSON.parse(raw) : [];
         arr.unshift({ at: Date.now(), category: category.label, option, level, feedback: parsed });
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(arr.slice(0, 30)));
+        localStorage.setItem(accountStorageKey(HISTORY_KEY), JSON.stringify(arr.slice(0, 30)));
       } catch { /* ignore */ }
     } catch (e) {
       toast.error(e instanceof Error ? e.message : "Failed to score");

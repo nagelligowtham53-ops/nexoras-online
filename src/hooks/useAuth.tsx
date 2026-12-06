@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { useQueryClient } from "@tanstack/react-query";
 import type { Session, User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
+import { setDraftOwner } from "@/lib/account-storage";
 
 type AuthContextValue = {
   user: User | null;
@@ -27,6 +28,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Set up listener BEFORE getSession
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, s) => {
       const identity = s?.user.id ?? null;
+      setDraftOwner(identity);
       if (identityRef.current !== identity) queryClient.clear();
       identityRef.current = identity;
       setSession(s);
@@ -35,6 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     supabase.auth.getSession().then(({ data: { session: s } }) => {
       identityRef.current = s?.user.id ?? null;
+      setDraftOwner(s?.user.id ?? null);
       setSession(s);
       setUser(s?.user ?? null);
       setLoading(false);

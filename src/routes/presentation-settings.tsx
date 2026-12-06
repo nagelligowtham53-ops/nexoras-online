@@ -79,7 +79,7 @@ function SettingsPage() {
           <StatCard
             icon={<Shield className="h-4 w-4" />}
             label="Remaining (built-in)"
-            value={remaining === Infinity ? "Unlimited" : `${remaining} / ${s.dailyLimit}`}
+            value={remaining === Infinity ? "Provider limits apply" : `${remaining} / ${s.dailyLimit}`}
           />
           <StatCard icon={<Sparkles className="h-4 w-4" />} label="Cached decks" value={`${cached}`} />
         </div>
@@ -113,8 +113,7 @@ function SettingsPage() {
             <KeyRound className="h-4 w-4" /> API Keys
           </h2>
           <p className="text-xs text-muted-foreground">
-            Optional OpenAI and Anthropic keys are stored in your browser and sent via the Nexoras server. Gemini uses an encrypted server-only key.
-            They are never logged or persisted on our servers.
+            Optional OpenAI and Anthropic keys stay in memory for this session and are sent securely for your requests. Reloading or signing out clears them. Gemini requires no personal key.
           </p>
 
           <KeyField label="OpenAI API Key" placeholder="sk-..." value={s.openaiKey}

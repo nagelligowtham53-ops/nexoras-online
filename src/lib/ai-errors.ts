@@ -71,3 +71,10 @@ export function safeAIError(error: unknown): SafeAIError {
     default: return new SafeAIError(502, 'The AI request could not be completed. Please try again.');
   }
 }
+
+export function geminiRequestError(error: unknown, callerAborted: boolean): SafeAIError {
+  if (error instanceof Error && error.name === 'AbortError' && !callerAborted) {
+    return new SafeAIError(504, 'The AI service took too long to respond. Please try again later. No credits were deducted.');
+  }
+  return safeAIError(error);
+}

@@ -1,8 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { safeAIError, SafeAIError, inspectGeminiError, isTransientGeminiError, backoffDelayMs } from '../ai-errors';
+import { safeAIError, SafeAIError, geminiRequestError, inspectGeminiError, isTransientGeminiError, backoffDelayMs } from '../ai-errors';
 import { readAIRequest, invalidAIRequest } from '../ai-request';
 
 describe('safe AI errors', () => {
+  it('does not classify a provider SDK timeout as a student cancellation', () => {
+    const error = Object.assign(new Error('request aborted'), { name: 'AbortError' });
+    expect(geminiRequestError(error, false).status).toBe(504);
+    expect(geminiRequestError(error, false).retryable).toBe(false);
+    expect(geminiRequestError(error, true).status).toBe(499);
+  });
   it.each([400,401,403,404,429,500,503])('redacts provider details for %i', status => {
     const error = safeAIError({ status, message: 'secret-key student-private-data internal-stack' });
     expect(error.message).not.toContain('secret-key');

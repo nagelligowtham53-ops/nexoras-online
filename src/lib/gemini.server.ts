@@ -1,6 +1,6 @@
 import { createServerOnlyFn } from '@tanstack/react-start';
 import { GoogleGenAI, type Content } from '@google/genai';
-import { SafeAIError, safeAIError, inspectGeminiError, isTransientGeminiError, backoffDelayMs } from './ai-errors';
+import { SafeAIError, safeAIError, geminiRequestError, inspectGeminiError, isTransientGeminiError, backoffDelayMs } from './ai-errors';
 
 // Explicit server configuration; never silently fall back to another model/provider.
 // gemini-3.8-flash was switched off after verified daily free-tier exhaustion (429) and repeated 503 demand spikes.
@@ -50,6 +50,11 @@ async function* generate(ai: GoogleGenAI, input: Input): AsyncGenerator<string> 
       return;
     } catch (error) {
       // Sanitized diagnostics only: HTTP status, Google status, quota id, retry delay. Never keys or prompts.
+      if (error instanceof Error && error.name === 'AbortError' && !input.signal?.aborted) {
+        // The provider SDK uses AbortError for its own request timeout as well as explicit Stop.
+        // A timeout is not evidence that the student cancelled or that overload occurred.
+        throw geminiRequestError(error, false);
+      }
       const info = inspectGeminiError(error);
       const canRetry = !emitted && attempt < GEMINI_MAX_ATTEMPTS - 1 && !input.signal?.aborted && isTransientGeminiError(error);
       console.warn('[gemini] attempt failed', { model: GEMINI_MODEL, attempt: attempt + 1, status: info.status, googleStatus: info.googleStatus, quotaId: info.quotaId, retryDelayMs: info.retryDelayMs, willRetry: canRetry });

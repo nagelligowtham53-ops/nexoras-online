@@ -5,9 +5,17 @@
 - [x] Audit routes, existing tools, navigation, profile and dashboard
 - [x] Inspect live database schema, ownership policies and storage availability
 - [x] Complete AI/backend/security source audit
-- [ ] Approve consolidated architecture audit and implementation plan
+- [x] Approve consolidated architecture audit and implementation plan
 - [ ] Phase 2: unified editable student profile/onboarding, navigation, truthful dashboard, shared activity foundation and free-access consistency
+- [x] Foundation milestone: editable private preferences, skippable onboarding, saved tasks, truthful dashboard, settings/navigation and free homepage wording (signed-in save/reload and mobile checks passed)
+- [x] Retire client-count-only attempt endpoint; forged-count POST returns 410 and saves no attempt/XP; active UI has no remaining caller
+- [x] Private-data checks: two accounts cannot cross-read profiles/preferences/tasks/conversations/messages, update another account's task or attach messages to another account's conversation; sign-out clears cached private workspace
+- [x] Isolate browser resume/interview drafts and presentation cache by account; optional BYO keys stay in memory and clear on identity changes
+- [ ] Complete foundation integrity gate: atomic exam rewards and server-issued paper manifests, plus common activity model for upcoming modules
 - [ ] Phase 3: persistent personalized AI Mentor, advanced Mock Interview and evidence-based Learning Intelligence
+- [x] Mentor milestone: secure server-loaded profile context, private conversations/messages, new/delete history, copy/retry and error handling; real Gemini reply HTTP 200 persisted and displayed after reload, mobile checked
+- [x] Milestone verification: 330 automated tests passed; friendly simulated provider failure, duplicate Enter prevention, durable conversation deletion, public free-access wording and zero wallet debits verified; preview build OK
+- [ ] Remaining Mentor polish: conversation renaming, full-history pagination and progress-aware recommendations as new assessment/activity modules become available
 - [ ] Phase 4: saved Career Roadmaps, privacy-controlled Portfolio publishing and Coding Lab with isolated execution only
 - [ ] Phase 5: private Study Materials, source-verified College Intelligence and authentic Opportunities with application tracking
 - [ ] Phase 6: cross-module Achievements, tested Voice Assistant and real-record Performance Analytics

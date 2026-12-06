@@ -20,7 +20,7 @@ export const Route = createFileRoute("/api/chat")({
           );
         }
 
-        let body: { messages?: ChatMessage[]; system?: string; model?: string; provider?: "groq" | "gemini" };
+        let body: { messages?: ChatMessage[]; system?: string; model?: string; provider?: "groq" | "gemini"; mentor?: boolean };
         try {
           body = await readAIRequest(request) as typeof body;
         } catch (error) {
@@ -47,11 +47,22 @@ export const Route = createFileRoute("/api/chat")({
           content: String(m.content ?? "").slice(0, 8000),
         }));
 
-        const systemPrompt =
+        let systemPrompt =
           typeof body.system === "string" && body.system.trim().length > 0
             ? body.system.slice(0, 4000)
             : "You are Nexoras AI, a friendly, expert study companion for students. Help with study planning, explaining concepts clearly, summarizing notes, exam prep, career advice, and motivation. Use concise markdown formatting with short paragraphs, bullet points, and code blocks when relevant.";
 
+        if (body.mentor === true) {
+          const { authorizedMentorContext } = await import("@/lib/mentor-context.server");
+          try {
+            const profileUrl = process.env["SUPABASE_URL"];
+            const profileKey = process.env["SUPABASE_PUBLISHABLE_KEY"];
+            if (!profileUrl || !profileKey) throw new Error("Profile unavailable");
+            systemPrompt += "\nYou are the student's personal learning mentor. Adapt explanations to their experience, suggest realistic next steps, and say when information cannot be verified.\n" + await authorizedMentorContext(request, auth.userId, profileUrl, profileKey);
+          } catch {
+            return Response.json({ error: "Your learning preferences could not be loaded. Please retry." }, { status: 503 });
+          }
+        }
         const payloadMessages = [
           { role: "system" as const, content: systemPrompt },
           ...safeMessages,

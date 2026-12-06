@@ -1,5 +1,6 @@
 // Client-side helpers for AI Presentation Studio:
 // BYO API keys, provider switch, response cache, daily rate limit, usage tracking.
+import { accountStorageKey, onDraftOwnerChange } from "./account-storage";
 
 export type AIProvider = "groq" | "openai" | "anthropic" | "gemini";
 
@@ -15,6 +16,8 @@ const SETTINGS_KEY = "nx_pres_ai_settings_v1";
 const USAGE_KEY = "nx_pres_ai_usage_v1";
 const CACHE_KEY = "nx_pres_ai_cache_v1";
 const CACHE_MAX = 20;
+let sessionKeys = { openaiKey: "", anthropicKey: "" };
+onDraftOwnerChange(() => { sessionKeys = { openaiKey: "", anthropicKey: "" }; });
 
 export const DEFAULT_SETTINGS: PresentationAISettings = {
   provider: "gemini",
@@ -31,16 +34,20 @@ function safeParse<T>(raw: string | null, fallback: T): T {
 
 export function loadSettings(): PresentationAISettings {
   if (typeof window === "undefined") return DEFAULT_SETTINGS;
-  const settings = { ...DEFAULT_SETTINGS, ...safeParse<Partial<PresentationAISettings>>(localStorage.getItem(SETTINGS_KEY), {}) };
+  // Purge legacy credentials without discarding old non-secret preferences.
+  const legacy = safeParse<Partial<PresentationAISettings>>(localStorage.getItem(SETTINGS_KEY), {});
+  if (legacy.openaiKey || legacy.anthropicKey || legacy.geminiKey) localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...legacy, openaiKey: "", anthropicKey: "", geminiKey: "" }));
+  const settings = { ...DEFAULT_SETTINGS, ...safeParse<Partial<PresentationAISettings>>(localStorage.getItem(accountStorageKey(SETTINGS_KEY)), {}), ...sessionKeys };
   // Remove legacy Gemini keys; Gemini now exclusively uses the encrypted server secret.
   settings.geminiKey = "";
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  localStorage.setItem(accountStorageKey(SETTINGS_KEY), JSON.stringify({ ...settings, openaiKey: "", anthropicKey: "" }));
   return settings;
 }
 
 export function saveSettings(s: PresentationAISettings) {
   if (typeof window === "undefined") return;
-  localStorage.setItem(SETTINGS_KEY, JSON.stringify({ ...s, geminiKey: "" }));
+  sessionKeys = { openaiKey: s.openaiKey, anthropicKey: s.anthropicKey };
+  localStorage.setItem(accountStorageKey(SETTINGS_KEY), JSON.stringify({ ...s, openaiKey: "", anthropicKey: "", geminiKey: "" }));
 }
 
 export function activeKey(s: PresentationAISettings): string {
@@ -57,7 +64,7 @@ function todayStr() { return new Date().toISOString().slice(0, 10); }
 
 export function getUsage(): UsageRecord {
   if (typeof window === "undefined") return { date: todayStr(), count: 0, total: 0 };
-  const rec = safeParse<UsageRecord>(localStorage.getItem(USAGE_KEY), { date: todayStr(), count: 0, total: 0 });
+  const rec = safeParse<UsageRecord>(localStorage.getItem(accountStorageKey(USAGE_KEY)), { date: todayStr(), count: 0, total: 0 });
   if (rec.date !== todayStr()) return { date: todayStr(), count: 0, total: rec.total };
   return rec;
 }
@@ -66,7 +73,7 @@ export function recordUsage() {
   if (typeof window === "undefined") return;
   const cur = getUsage();
   const next: UsageRecord = { date: todayStr(), count: cur.count + 1, total: cur.total + 1 };
-  localStorage.setItem(USAGE_KEY, JSON.stringify(next));
+  localStorage.setItem(accountStorageKey(USAGE_KEY), JSON.stringify(next));
 }
 
 export function checkRateLimit(s: PresentationAISettings): { ok: boolean; remaining: number } {
@@ -95,26 +102,26 @@ export async function buildCacheKey(payload: Record<string, unknown>): Promise<s
 
 export function getCached(key: string): unknown | null {
   if (typeof window === "undefined") return null;
-  const list = safeParse<CacheEntry[]>(localStorage.getItem(CACHE_KEY), []);
+  const list = safeParse<CacheEntry[]>(localStorage.getItem(accountStorageKey(CACHE_KEY)), []);
   const hit = list.find(e => e.key === key);
   return hit ? hit.data : null;
 }
 
 export function setCached(key: string, data: unknown) {
   if (typeof window === "undefined") return;
-  const list = safeParse<CacheEntry[]>(localStorage.getItem(CACHE_KEY), [])
+  const list = safeParse<CacheEntry[]>(localStorage.getItem(accountStorageKey(CACHE_KEY)), [])
     .filter(e => e.key !== key);
   list.unshift({ key, at: Date.now(), data });
   while (list.length > CACHE_MAX) list.pop();
-  try { localStorage.setItem(CACHE_KEY, JSON.stringify(list)); }
-  catch { /* quota */ localStorage.setItem(CACHE_KEY, JSON.stringify(list.slice(0, 5))); }
+  try { localStorage.setItem(accountStorageKey(CACHE_KEY), JSON.stringify(list)); }
+  catch { /* quota */ localStorage.setItem(accountStorageKey(CACHE_KEY), JSON.stringify(list.slice(0, 5))); }
 }
 
 export function clearCache() {
-  if (typeof window !== "undefined") localStorage.removeItem(CACHE_KEY);
+  if (typeof window !== "undefined") localStorage.removeItem(accountStorageKey(CACHE_KEY));
 }
 
 export function cacheSize(): number {
   if (typeof window === "undefined") return 0;
-  return safeParse<CacheEntry[]>(localStorage.getItem(CACHE_KEY), []).length;
+  return safeParse<CacheEntry[]>(localStorage.getItem(accountStorageKey(CACHE_KEY)), []).length;
 }
