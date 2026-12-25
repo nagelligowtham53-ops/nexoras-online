@@ -133,6 +133,73 @@ export type Database = {
         }
         Relationships: []
       }
+      buildathon_registrations: {
+        Row: {
+          created_at: string
+          education: string
+          email: string
+          full_name: string
+          guardian_verification_note: string | null
+          guardian_verified_at: string | null
+          guardian_verified_by: string | null
+          id: string
+          information_consent: boolean
+          institution: string
+          is_minor: boolean
+          registration_code: string
+          status: string
+          team_name: string
+          teammates: NonNullable<Json>
+          terms_accepted: boolean
+          terms_version: string
+          track: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          education: string
+          email: string
+          full_name: string
+          guardian_verification_note?: string | null
+          guardian_verified_at?: string | null
+          guardian_verified_by?: string | null
+          id?: string
+          information_consent: boolean
+          institution: string
+          is_minor: boolean
+          registration_code?: string
+          status: string
+          team_name?: string
+          teammates?: NonNullable<Json>
+          terms_accepted: boolean
+          terms_version: string
+          track: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          education?: string
+          email?: string
+          full_name?: string
+          guardian_verification_note?: string | null
+          guardian_verified_at?: string | null
+          guardian_verified_by?: string | null
+          id?: string
+          information_consent?: boolean
+          institution?: string
+          is_minor?: boolean
+          registration_code?: string
+          status?: string
+          team_name?: string
+          teammates?: NonNullable<Json>
+          terms_accepted?: boolean
+          terms_version?: string
+          track?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       campaign_events: {
         Row: {
           campaign_id: string

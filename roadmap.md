@@ -4,13 +4,14 @@
 - [x] Inspect the uploaded event brief, existing routes and homepage; no existing Buildathon implementation found
 - [x] Public-event milestone: overview and standalone expandable rules preview, tracks, benefits, confirmed event dates, placeholder-labelled gift cards and official contact; homepage and signed-in student dashboard announcements, mobile/reduced-motion checks passed
 - [x] Public milestone checks: 336 automated tests passed; browser verified page navigation, registration expiry without fabricated results, reduced motion, mobile overflow and navigation into the unchanged interview portal; signed-in dashboard retained learning tasks; preview build OK
-- [ ] Secure registration, unique IDs, guardian/terms consent and private participant dashboard; not implemented in public milestone and must not be advertised as open until tested; final guardian consent process and official terms approval remain required
+- [x] Open registration milestone: authenticated private entries, unique IDs, rules acceptance, individual/teams up to three, server/database deadline enforcement and organizer review; preview build OK, 346 tests pass, signed-in team registration/reload/mobile and signed-out gate verified; replay returns same entry and database confirms exactly one; unauthenticated write returns 401; security review clean; test entries removed
+- [x] Approved guardian-email verification: minors remain pending until every guardian emails the official organizer and an authorized organizer records verification; browser verified pending → organizer confirmation → registered with saved verifier/time/note (simulated test consent only, removed afterward)
 - [ ] Project submission and review; organizer confirmed 10 January 2027 at 11:59 PM IST
 - [ ] Authorized judging, final rank confirmation and publication; organizer approved originality → usefulness → execution → design → presentation tie-break, with judge review for remaining ties
 - [ ] Verified leaderboard, private result lookup and signed PDF certificates with QR verification
 - [x] Receive and store the authorized organizer signature photo as an app asset; original handwriting preserved, not yet placed on certificates
 - [ ] Gift-card verification/delivery administration and confirmed winner notifications; organizer retained ₹xxx placeholders, real amounts remain unconfirmed; contact confirmed as nagelligowtham53@gmail.com; outgoing email verification remains required
-- [ ] Integrated registration, admin authorization, privacy, certificate/email and existing interview regression tests before release
+- [ ] Remaining release gates: two-non-admin-account isolation testing, real guardian email confirmation, certificate/email and full existing interview regression tests; registration preview is checked but updated public site requires publishing
 
 ## Nexoras 2.0 — all twelve modules in tested stages
 - [x] Read the complete upgrade brief and confirm staged delivery of all modules

@@ -36,6 +36,20 @@
       "when": 1796567915788,
       "tag": "0004_mentor_conversations",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1798177212004,
+      "tag": "0005_buildathon_registrations",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1798177237703,
+      "tag": "0006_buildathon_guardian_verification",
+      "breakpoints": true
     }
   ]
 }
