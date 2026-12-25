@@ -50,6 +50,13 @@
       "when": 1798177237703,
       "tag": "0006_buildathon_guardian_verification",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1798177752219,
+      "tag": "0007_restrict_public_question_rows",
+      "breakpoints": true
     }
   ]
 }

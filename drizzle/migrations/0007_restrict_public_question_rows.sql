@@ -1,0 +1,1 @@
+ALTER POLICY "Public read safe columns" ON public.questions USING (verified AND active);

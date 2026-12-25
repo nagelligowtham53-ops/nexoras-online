@@ -1,5 +1,8 @@
 # Roadmap
 
+## Selected question-bank security fix
+- [x] Restrict only the flagged public question read rule to verified, active rows; live API tests reject inactive/unverified rows and answer-key reads, safe-view counts match, existing administrator read policy preserved; 346 automated tests and preview build pass; selected scan finding marked fixed
+
 ## AI Buildathon 2027 — preserve the existing Nexoras platform
 - [x] Inspect the uploaded event brief, existing routes and homepage; no existing Buildathon implementation found
 - [x] Public-event milestone: overview and standalone expandable rules preview, tracks, benefits, confirmed event dates, placeholder-labelled gift cards and official contact; homepage and signed-in student dashboard announcements, mobile/reduced-motion checks passed
