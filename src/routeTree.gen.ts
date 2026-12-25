@@ -71,10 +71,12 @@ import { Route as ApiStudyRecommendationsRouteImport } from './routes/api/study-
 import { Route as ApiSubmitAttemptRouteImport } from './routes/api/submit-attempt'
 import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
 import { Route as CheckoutPlanRouteImport } from './routes/checkout.$plan'
+import { Route as CompetitionsAiBuildathon2027RouteImport } from './routes/competitions.ai-buildathon-2027'
 import { Route as InvoiceIdRouteImport } from './routes/invoice.$id'
 import { Route as DotlovableOauthConsentRouteImport } from './routes/[.]lovable.oauth.consent'
 import { Route as Char91DotmcpChar93InvokeToolToolRouteImport } from './routes/[.mcp]/invoke-tool/$tool'
 import { Route as BlogCategoryCatRouteImport } from './routes/blog.category.$cat'
+import { Route as CompetitionsAiBuildathon2027RulesRouteImport } from './routes/competitions.ai-buildathon-2027_.rules'
 import { Route as ApiPublicHooksPublishScheduledRouteImport } from './routes/api/public/hooks/publish-scheduled'
 
 const IndexRoute = IndexRouteImport.update({
@@ -389,6 +391,12 @@ const CheckoutPlanRoute = CheckoutPlanRouteImport.update({
   path: '/checkout/$plan',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CompetitionsAiBuildathon2027Route =
+  CompetitionsAiBuildathon2027RouteImport.update({
+    id: '/competitions/ai-buildathon-2027',
+    path: '/competitions/ai-buildathon-2027',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const InvoiceIdRoute = InvoiceIdRouteImport.update({
   id: '/invoice/$id',
   path: '/invoice/$id',
@@ -410,6 +418,12 @@ const BlogCategoryCatRoute = BlogCategoryCatRouteImport.update({
   path: '/category/$cat',
   getParentRoute: () => BlogRoute,
 } as any)
+const CompetitionsAiBuildathon2027RulesRoute =
+  CompetitionsAiBuildathon2027RulesRouteImport.update({
+    id: '/competitions/ai-buildathon-2027_/rules',
+    path: '/competitions/ai-buildathon-2027/rules',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const ApiPublicHooksPublishScheduledRoute =
   ApiPublicHooksPublishScheduledRouteImport.update({
     id: '/api/public/hooks/publish-scheduled',
@@ -480,10 +494,12 @@ export interface FileRoutesByFullPath {
   '/api/submit-attempt': typeof ApiSubmitAttemptRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$plan': typeof CheckoutPlanRoute
+  '/competitions/ai-buildathon-2027': typeof CompetitionsAiBuildathon2027Route
   '/invoice/$id': typeof InvoiceIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/blog/category/$cat': typeof BlogCategoryCatRoute
+  '/competitions/ai-buildathon-2027/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
 }
 export interface FileRoutesByTo {
@@ -549,10 +565,12 @@ export interface FileRoutesByTo {
   '/api/submit-attempt': typeof ApiSubmitAttemptRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$plan': typeof CheckoutPlanRoute
+  '/competitions/ai-buildathon-2027': typeof CompetitionsAiBuildathon2027Route
   '/invoice/$id': typeof InvoiceIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/blog/category/$cat': typeof BlogCategoryCatRoute
+  '/competitions/ai-buildathon-2027/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
 }
 export interface FileRoutesById {
@@ -619,10 +637,12 @@ export interface FileRoutesById {
   '/api/submit-attempt': typeof ApiSubmitAttemptRoute
   '/blog/$slug': typeof BlogSlugRoute
   '/checkout/$plan': typeof CheckoutPlanRoute
+  '/competitions/ai-buildathon-2027': typeof CompetitionsAiBuildathon2027Route
   '/invoice/$id': typeof InvoiceIdRoute
   '/.lovable/oauth/consent': typeof DotlovableOauthConsentRoute
   '/.mcp/invoke-tool/$tool': typeof Char91DotmcpChar93InvokeToolToolRoute
   '/blog/category/$cat': typeof BlogCategoryCatRoute
+  '/competitions/ai-buildathon-2027_/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
 }
 export interface FileRouteTypes {
@@ -690,10 +710,12 @@ export interface FileRouteTypes {
     | '/api/submit-attempt'
     | '/blog/$slug'
     | '/checkout/$plan'
+    | '/competitions/ai-buildathon-2027'
     | '/invoice/$id'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/blog/category/$cat'
+    | '/competitions/ai-buildathon-2027/rules'
     | '/api/public/hooks/publish-scheduled'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -759,10 +781,12 @@ export interface FileRouteTypes {
     | '/api/submit-attempt'
     | '/blog/$slug'
     | '/checkout/$plan'
+    | '/competitions/ai-buildathon-2027'
     | '/invoice/$id'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/blog/category/$cat'
+    | '/competitions/ai-buildathon-2027/rules'
     | '/api/public/hooks/publish-scheduled'
   id:
     | '__root__'
@@ -828,10 +852,12 @@ export interface FileRouteTypes {
     | '/api/submit-attempt'
     | '/blog/$slug'
     | '/checkout/$plan'
+    | '/competitions/ai-buildathon-2027'
     | '/invoice/$id'
     | '/.lovable/oauth/consent'
     | '/.mcp/invoke-tool/$tool'
     | '/blog/category/$cat'
+    | '/competitions/ai-buildathon-2027_/rules'
     | '/api/public/hooks/publish-scheduled'
   fileRoutesById: FileRoutesById
 }
@@ -897,9 +923,11 @@ export interface RootRouteChildren {
   ApiStudyRecommendationsRoute: typeof ApiStudyRecommendationsRoute
   ApiSubmitAttemptRoute: typeof ApiSubmitAttemptRoute
   CheckoutPlanRoute: typeof CheckoutPlanRoute
+  CompetitionsAiBuildathon2027Route: typeof CompetitionsAiBuildathon2027Route
   InvoiceIdRoute: typeof InvoiceIdRoute
   DotlovableOauthConsentRoute: typeof DotlovableOauthConsentRoute
   Char91DotmcpChar93InvokeToolToolRoute: typeof Char91DotmcpChar93InvokeToolToolRoute
+  CompetitionsAiBuildathon2027RulesRoute: typeof CompetitionsAiBuildathon2027RulesRoute
   ApiPublicHooksPublishScheduledRoute: typeof ApiPublicHooksPublishScheduledRoute
 }
 
@@ -1339,6 +1367,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CheckoutPlanRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/competitions/ai-buildathon-2027': {
+      id: '/competitions/ai-buildathon-2027'
+      path: '/competitions/ai-buildathon-2027'
+      fullPath: '/competitions/ai-buildathon-2027'
+      preLoaderRoute: typeof CompetitionsAiBuildathon2027RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/invoice/$id': {
       id: '/invoice/$id'
       path: '/invoice/$id'
@@ -1366,6 +1401,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/blog/category/$cat'
       preLoaderRoute: typeof BlogCategoryCatRouteImport
       parentRoute: typeof BlogRoute
+    }
+    '/competitions/ai-buildathon-2027_/rules': {
+      id: '/competitions/ai-buildathon-2027_/rules'
+      path: '/competitions/ai-buildathon-2027/rules'
+      fullPath: '/competitions/ai-buildathon-2027/rules'
+      preLoaderRoute: typeof CompetitionsAiBuildathon2027RulesRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/publish-scheduled': {
       id: '/api/public/hooks/publish-scheduled'
@@ -1452,9 +1494,12 @@ const rootRouteChildren: RootRouteChildren = {
   ApiStudyRecommendationsRoute: ApiStudyRecommendationsRoute,
   ApiSubmitAttemptRoute: ApiSubmitAttemptRoute,
   CheckoutPlanRoute: CheckoutPlanRoute,
+  CompetitionsAiBuildathon2027Route: CompetitionsAiBuildathon2027Route,
   InvoiceIdRoute: InvoiceIdRoute,
   DotlovableOauthConsentRoute: DotlovableOauthConsentRoute,
   Char91DotmcpChar93InvokeToolToolRoute: Char91DotmcpChar93InvokeToolToolRoute,
+  CompetitionsAiBuildathon2027RulesRoute:
+    CompetitionsAiBuildathon2027RulesRoute,
   ApiPublicHooksPublishScheduledRoute: ApiPublicHooksPublishScheduledRoute,
 }
 export const routeTree = rootRouteImport

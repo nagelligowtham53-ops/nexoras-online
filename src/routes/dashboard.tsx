@@ -16,6 +16,7 @@ import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { BuildathonAnnouncement } from "@/components/BuildathonAnnouncement";
 
 export const Route = createFileRoute("/dashboard")({
   head: () => ({ meta: [ { title: "Student Dashboard — Nexoras" }, { name: "description", content: "Your saved learning tasks, student goals and recorded exam progress on Nexoras." }, { property: "og:title", content: "Student Dashboard — Nexoras" }, { property: "og:description", content: "Follow your own learning tasks and real recorded progress." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" } ] }),
@@ -45,7 +46,7 @@ function Dashboard() {
     catch { toast.error("Your changes could not be saved. Please retry."); }
     finally { setBusy(false); }
   }
-  return <PageShell><div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
+  return <PageShell><BuildathonAnnouncement /><div className="mx-auto max-w-7xl px-4 py-8 lg:px-8">
     <header className="flex flex-wrap items-center justify-between gap-4 border-b border-border pb-6">
       <div className="min-w-0"><p className="text-sm text-muted-foreground">Your workspace · Free access</p><h1 className="mt-2 break-words font-display text-3xl font-bold">Welcome, {name}</h1></div>
       <Button asChild><Link to="/chat"><Brain className="h-4 w-4" /> Ask AI Mentor</Link></Button>

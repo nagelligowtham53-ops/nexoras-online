@@ -8,6 +8,7 @@ import { PageShell } from "@/components/PageShell";
 import { HeroOrbs } from "@/components/HeroOrbs";
 import { Button } from "@/components/ui/button";
 import { blogPosts } from "@/lib/blog-data";
+import { BuildathonAnnouncement } from "@/components/BuildathonAnnouncement";
 
 const homePostsPreview = blogPosts.slice(0, 3);
 
@@ -44,6 +45,7 @@ const stats = [
 function Home() {
   return (
     <PageShell>
+      <BuildathonAnnouncement />
       {/* HERO */}
       <section className="relative overflow-hidden">
         <HeroOrbs />

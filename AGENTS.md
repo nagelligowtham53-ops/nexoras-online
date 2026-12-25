@@ -16,3 +16,4 @@
 - Use the managed SQL migration tool for additive schema updates; preserve both existing migration histories and the generated blank Drizzle schema rather than reconstructing the live database from either directory alone.
 - Mentor conversations/messages are account-owned with a compound ownership foreign key; personalized context is loaded server-side through the caller client, and self-reported preferences never establish assessment mastery.
 - Namespace browser drafts/caches by the current account and keep optional BYO presentation credentials only in memory, clearing them on identity changes; browser storage is never a permissions boundary.
+- Keep competition pages isolated from student tools; sibling event pages use non-nested route IDs unless the parent renders Outlet, so event additions cannot replace interview or study flows.

@@ -105,6 +105,22 @@
 
 .dark { /* keep parity */ }
 
+/* Competition-specific styling leaves student and interview pages unchanged. */
+.buildathon-grid {
+  background-image: linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px), var(--gradient-hero);
+  background-size: 64px 64px, 64px 64px, auto;
+  mask-image: linear-gradient(to bottom, currentColor, transparent);
+}
+.buildathon-enter, .buildathon-announcement { animation: buildathon-arrive 0.6s ease-out; }
+@keyframes buildathon-arrive {
+  from { transform: translateY(8px); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .buildathon-enter, .buildathon-announcement { animation: none; }
+}
+
 .about-founder h2, .about-founder h3 { letter-spacing: 0; }
 .about-founder-enter { animation: fade-up 0.6s ease-out both; }
 @media (prefers-reduced-motion: reduce) {
