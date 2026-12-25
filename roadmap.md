@@ -8,7 +8,8 @@
 - [ ] Project submission and review; organizer confirmed 10 January 2027 at 11:59 PM IST
 - [ ] Authorized judging, final rank confirmation and publication; organizer approved originality → usefulness → execution → design → presentation tie-break, with judge review for remaining ties
 - [ ] Verified leaderboard, private result lookup and signed PDF certificates with QR verification
-- [ ] Gift-card verification/delivery administration and confirmed winner notifications; organizer retained ₹xxx placeholders, real amounts remain unconfirmed; contact confirmed as nagelligowtham53@gmail.com; organizer signature and outgoing email verification remain required
+- [x] Receive and store the authorized organizer signature photo as an app asset; original handwriting preserved, not yet placed on certificates
+- [ ] Gift-card verification/delivery administration and confirmed winner notifications; organizer retained ₹xxx placeholders, real amounts remain unconfirmed; contact confirmed as nagelligowtham53@gmail.com; outgoing email verification remains required
 - [ ] Integrated registration, admin authorization, privacy, certificate/email and existing interview regression tests before release
 
 ## Nexoras 2.0 — all twelve modules in tested stages
