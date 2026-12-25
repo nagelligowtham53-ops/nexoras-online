@@ -200,6 +200,110 @@ export type Database = {
         }
         Relationships: []
       }
+      buildathon_submission_reviews: {
+        Row: {
+          created_at: string
+          id: string
+          note: string
+          reviewer_id: string
+          status: string
+          submission_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          note: string
+          reviewer_id: string
+          status: string
+          submission_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string
+          reviewer_id?: string
+          status?: string
+          submission_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "buildathon_submission_reviews_reviewer_id_fkey"
+            columns: ["reviewer_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "buildathon_submission_reviews_submission_id_fkey"
+            columns: ["submission_id"]
+            isOneToOne: false
+            referencedRelation: "buildathon_submissions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      buildathon_submissions: {
+        Row: {
+          created_at: string
+          email_status: string
+          id: string
+          project: NonNullable<Json>
+          registration_id: string
+          review_note: string
+          status: string
+          submission_code: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email_status?: string
+          id?: string
+          project: NonNullable<Json>
+          registration_id: string
+          review_note?: string
+          status?: string
+          submission_code?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id: string
+          version?: number
+        }
+        Update: {
+          created_at?: string
+          email_status?: string
+          id?: string
+          project?: NonNullable<Json>
+          registration_id?: string
+          review_note?: string
+          status?: string
+          submission_code?: string
+          submitted_at?: string | null
+          updated_at?: string
+          user_id?: string
+          version?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "buildathon_submissions_registration_id_fkey"
+            columns: ["registration_id"]
+            isOneToOne: true
+            referencedRelation: "buildathon_registrations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "buildathon_submissions_user_id_fkey"
+            columns: ["user_id"]
+            isOneToOne: false
+            referencedRelation: "profiles"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       campaign_events: {
         Row: {
           campaign_id: string
@@ -1778,6 +1882,44 @@ export type Database = {
         Returns: undefined
       }
       reserve_ai_request: { Args: { p_user_id: string }; Returns: boolean }
+      review_buildathon_submission: {
+        Args: {
+          p_id: string
+          p_note: string
+          p_reviewer: string
+          p_status: string
+          p_version: number
+        }
+        Returns: undefined
+      }
+      save_buildathon_submission: {
+        Args: {
+          p_final: boolean
+          p_project: Json
+          p_user_id: string
+          p_version: number
+        }
+        Returns: {
+          created_at: string
+          email_status: string
+          id: string
+          project: NonNullable<Json>
+          registration_id: string
+          review_note: string
+          status: string
+          submission_code: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "buildathon_submissions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       user_weak_areas: {
         Args: { p_exam?: string; p_min_attempts?: number }
         Returns: {

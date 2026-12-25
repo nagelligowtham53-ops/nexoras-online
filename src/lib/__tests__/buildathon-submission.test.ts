@@ -1,0 +1,20 @@
+import { describe, expect, it } from "vitest";
+import { projectSchema, submissionsClosed, screenshotFormat, validateScreenshot, reviewProjectSchema } from "../buildathon-submission";
+const project = { title: "Student study assistant", description: "A study assistant that helps students organize their coursework.", problem: "Students need an accessible way to organize multiple assignments.", solution: "Our assistant groups assignments and makes a useful study schedule.", technologies: "TypeScript, React", ai_tools: "Gemini for drafting study suggestions", contribution: "We designed and implemented the planner and its task grouping system.", screenshots: ["00000000-0000-0000-0000-000000000001/00000000-0000-0000-0000-000000000002.png"], demo_url: "https://www.youtube.com/watch?v=demo", demo_seconds: 150, website_url: "", github_url: "", originality: true, ai_disclosure: true };
+describe("Buildathon submission rules", () => {
+ it("accepts a complete project and optional links", () => expect(projectSchema.safeParse(project).success).toBe(true));
+ it("closes exactly at the confirmed IST deadline", () => { const deadline = Date.parse("2027-01-10T23:59:00+05:30"); expect(submissionsClosed(deadline - 1)).toBe(false); expect(submissionsClosed(deadline)).toBe(true); expect(submissionsClosed(deadline + 1)).toBe(true); });
+ it("requires original-contribution disclosure", () => expect(projectSchema.safeParse({ ...project, originality: false }).success).toBe(false));
+ it("requires AI disclosure", () => expect(projectSchema.safeParse({ ...project, ai_disclosure: false }).success).toBe(false));
+ it("rejects missing required project details", () => expect(projectSchema.safeParse({ ...project, problem: "" }).success).toBe(false));
+ it("requires one screenshot", () => expect(projectSchema.safeParse({ ...project, screenshots: [] }).success).toBe(false));
+ it("allows no more than five screenshots", () => expect(projectSchema.safeParse({ ...project, screenshots: Array(6).fill(project.screenshots[0]) }).success).toBe(false));
+ it("rejects repeated screenshots", () => expect(projectSchema.safeParse({ ...project, screenshots: [project.screenshots[0], project.screenshots[0]] }).success).toBe(false));
+ it("requires demo duration between 120 and 180 seconds", () => { for (const value of [119, 181]) expect(projectSchema.safeParse({ ...project, demo_seconds: value }).success).toBe(false); for (const value of [120, 180]) expect(projectSchema.safeParse({ ...project, demo_seconds: value }).success).toBe(true); });
+ it("rejects unsafe video links", () => expect(projectSchema.safeParse({ ...project, demo_url: "javascript:alert(1)" }).success).toBe(false));
+ it("rejects misleading GitHub hosts", () => expect(projectSchema.safeParse({ ...project, github_url: "https://github.com.evil.test/repo" }).success).toBe(false));
+ it("rejects oversized screenshots", () => expect(() => validateScreenshot({ size: 5*1024*1024+1, type: "image/png" })).toThrow());
+ it("rejects SVG and empty screenshots", () => { expect(() => validateScreenshot({ size: 100, type: "image/svg+xml" })).toThrow(); expect(() => validateScreenshot({ size: 0, type: "image/png" })).toThrow(); });
+ it("recognizes allowed file signatures and rejects disguised text", () => { expect(screenshotFormat(new Uint8Array([137,80,78,71,13,10,26,10]))).toBe("png"); expect(screenshotFormat(new Uint8Array([255,216,255]))).toBe("jpg"); expect(screenshotFormat(new TextEncoder().encode("RIFF1234WEBP"))).toBe("webp"); expect(screenshotFormat(new TextEncoder().encode("<svg>fake</svg>"))).toBe(null); });
+ it("requires a reason for organizer decisions", () => expect(reviewProjectSchema.safeParse({ id: "00000000-0000-0000-0000-000000000001", version: 1, status: "Rejected", note: "" }).success).toBe(false));
+});

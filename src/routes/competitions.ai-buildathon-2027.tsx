@@ -47,6 +47,7 @@ function BuildathonOverview() {
                 <div className="mt-7 flex flex-wrap gap-3">
                   {closed || now === null ? <Button disabled size="lg">{closed ? "REGISTRATION CLOSED" : "Checking registration…"}</Button> : <Button asChild size="lg"><Link to="/competitions/ai-buildathon-2027/register">Register for free <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></Button>}
                   <Button asChild variant="outline" size="lg"><Link to="/competitions/ai-buildathon-2027/rules">Read Rules & Guidelines <ArrowRight aria-hidden="true" className="h-4 w-4" /></Link></Button>
+                  <Button asChild variant="outline" size="lg"><Link to="/competitions/ai-buildathon-2027/submit">Submit your project</Link></Button>
                 </div>
                 <p id="registration-readiness" className="mt-3 text-sm text-muted-foreground">{closed ? "The registration deadline has passed." : "Registration is open. Sign in with a verified email to save your private entry. Participants under 18 require guardian-email verification."}</p>
               </div>

@@ -57,6 +57,13 @@
       "when": 1798177752219,
       "tag": "0007_restrict_public_question_rows",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798178959478,
+      "tag": "0008_buildathon_project_submissions",
+      "breakpoints": true
     }
   ]
 }

@@ -19,3 +19,4 @@
 - Keep competition pages isolated from student tools; sibling event pages use non-nested route IDs unless the parent renders Outlet, so event additions cannot replace interview or study flows.
 
 - Competition registration is account-owned and server-written after email verification, with database-enforced closure and unique-account retries; guardian acceptance requires an authenticated organizer and auditable confirmation, never participant-controlled status.
+- Competition projects use service-only atomic save/review functions with version checks and immutable entry IDs; screenshots remain private and uploads pass authenticated eligibility, size and file-signature validation, so browser writes cannot bypass the deadline or review state.

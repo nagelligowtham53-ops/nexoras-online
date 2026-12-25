@@ -23,6 +23,7 @@ function Organizer() {
   const mutation = useMutation({ mutationFn: verify, onSuccess: () => { queryClient.invalidateQueries({ queryKey: ["buildathon-admin"] }); queryClient.invalidateQueries({ queryKey: ["buildathon-registration"] }); } });
   return <PageShell><PageHeader eyebrow="ORGANIZER ONLY" title="Buildathon Registrations" description="Private entries · Verify guardian consent from the official organizer inbox before confirming." /><section className="mx-auto max-w-4xl space-y-5 px-4 py-10">
     <Link to="/competitions/ai-buildathon-2027" className="text-primary underline">Back to competition</Link>
+    <Button asChild variant="outline"><Link to="/admin/buildathon-submissions">Review project submissions</Link></Button>
     {loading ? <p role="status">Checking access…</p> : !user ? <Button asChild><Link to="/login" search={{ redirect: "/admin/buildathon" }}>Sign in as organizer</Link></Button> : entries.isPending ? <p role="status">Loading registrations…</p> : entries.isError ? <p role="alert">{entries.error instanceof Error ? entries.error.message : "Organizer access required."}</p> : <>
       <p>{entries.data.total} saved registrations</p>
       {entries.data.rows.length === 0 && <p>No entries on this page.</p>}

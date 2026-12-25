@@ -9,7 +9,8 @@
 - [x] Public milestone checks: 336 automated tests passed; browser verified page navigation, registration expiry without fabricated results, reduced motion, mobile overflow and navigation into the unchanged interview portal; signed-in dashboard retained learning tasks; preview build OK
 - [x] Open registration milestone: authenticated private entries, unique IDs, rules acceptance, individual/teams up to three, server/database deadline enforcement and organizer review; preview build OK, 346 tests pass, signed-in team registration/reload/mobile and signed-out gate verified; replay returns same entry and database confirms exactly one; unauthenticated write returns 401; security review clean; test entries removed
 - [x] Approved guardian-email verification: minors remain pending until every guardian emails the official organizer and an authorized organizer records verification; browser verified pending → organizer confirmation → registered with saved verifier/time/note (simulated test consent only, removed afterward)
-- [ ] Project submission and review; organizer confirmed 10 January 2027 at 11:59 PM IST
+- [ ] Verify project submission and review: private screenshots, validated multi-section form, permanent IDs, drafts/final editing, eligible-registration gates, database deadline and audited organizer decisions
+- [ ] Automatic project confirmation email and organizer retries wait on sender-domain setup; no sender domain is configured, so no delivery is promised
 - [ ] Authorized judging, final rank confirmation and publication; organizer approved originality → usefulness → execution → design → presentation tie-break, with judge review for remaining ties
 - [ ] Verified leaderboard, private result lookup and signed PDF certificates with QR verification
 - [x] Receive and store the authorized organizer signature photo as an app asset; original handwriting preserved, not yet placed on certificates
