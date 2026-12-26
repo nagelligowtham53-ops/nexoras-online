@@ -81,7 +81,9 @@ import { Route as BlogCategoryCatRouteImport } from './routes/blog.category.$cat
 import { Route as CompetitionsAiBuildathon2027RegisterRouteImport } from './routes/competitions.ai-buildathon-2027_.register'
 import { Route as CompetitionsAiBuildathon2027RulesRouteImport } from './routes/competitions.ai-buildathon-2027_.rules'
 import { Route as CompetitionsAiBuildathon2027SubmitRouteImport } from './routes/competitions.ai-buildathon-2027_.submit'
+import { Route as LovableEmailEventsRouteImport } from './routes/lovable/email/events'
 import { Route as ApiPublicHooksPublishScheduledRouteImport } from './routes/api/public/hooks/publish-scheduled'
+import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -451,10 +453,21 @@ const CompetitionsAiBuildathon2027SubmitRoute =
     path: '/competitions/ai-buildathon-2027/submit',
     getParentRoute: () => rootRouteImport,
   } as any)
+const LovableEmailEventsRoute = LovableEmailEventsRouteImport.update({
+  id: '/lovable/email/events',
+  path: '/lovable/email/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiPublicHooksPublishScheduledRoute =
   ApiPublicHooksPublishScheduledRouteImport.update({
     id: '/api/public/hooks/publish-scheduled',
     path: '/api/public/hooks/publish-scheduled',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LovableEmailTransactionalPreviewRoute =
+  LovableEmailTransactionalPreviewRouteImport.update({
+    id: '/lovable/email/transactional/preview',
+    path: '/lovable/email/transactional/preview',
     getParentRoute: () => rootRouteImport,
   } as any)
 
@@ -531,7 +544,9 @@ export interface FileRoutesByFullPath {
   '/competitions/ai-buildathon-2027/register': typeof CompetitionsAiBuildathon2027RegisterRoute
   '/competitions/ai-buildathon-2027/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/competitions/ai-buildathon-2027/submit': typeof CompetitionsAiBuildathon2027SubmitRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -606,7 +621,9 @@ export interface FileRoutesByTo {
   '/competitions/ai-buildathon-2027/register': typeof CompetitionsAiBuildathon2027RegisterRoute
   '/competitions/ai-buildathon-2027/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/competitions/ai-buildathon-2027/submit': typeof CompetitionsAiBuildathon2027SubmitRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -682,7 +699,9 @@ export interface FileRoutesById {
   '/competitions/ai-buildathon-2027_/register': typeof CompetitionsAiBuildathon2027RegisterRoute
   '/competitions/ai-buildathon-2027_/rules': typeof CompetitionsAiBuildathon2027RulesRoute
   '/competitions/ai-buildathon-2027_/submit': typeof CompetitionsAiBuildathon2027SubmitRoute
+  '/lovable/email/events': typeof LovableEmailEventsRoute
   '/api/public/hooks/publish-scheduled': typeof ApiPublicHooksPublishScheduledRoute
+  '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -759,7 +778,9 @@ export interface FileRouteTypes {
     | '/competitions/ai-buildathon-2027/register'
     | '/competitions/ai-buildathon-2027/rules'
     | '/competitions/ai-buildathon-2027/submit'
+    | '/lovable/email/events'
     | '/api/public/hooks/publish-scheduled'
+    | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -834,7 +855,9 @@ export interface FileRouteTypes {
     | '/competitions/ai-buildathon-2027/register'
     | '/competitions/ai-buildathon-2027/rules'
     | '/competitions/ai-buildathon-2027/submit'
+    | '/lovable/email/events'
     | '/api/public/hooks/publish-scheduled'
+    | '/lovable/email/transactional/preview'
   id:
     | '__root__'
     | '/'
@@ -909,7 +932,9 @@ export interface FileRouteTypes {
     | '/competitions/ai-buildathon-2027_/register'
     | '/competitions/ai-buildathon-2027_/rules'
     | '/competitions/ai-buildathon-2027_/submit'
+    | '/lovable/email/events'
     | '/api/public/hooks/publish-scheduled'
+    | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -983,7 +1008,9 @@ export interface RootRouteChildren {
   CompetitionsAiBuildathon2027RegisterRoute: typeof CompetitionsAiBuildathon2027RegisterRoute
   CompetitionsAiBuildathon2027RulesRoute: typeof CompetitionsAiBuildathon2027RulesRoute
   CompetitionsAiBuildathon2027SubmitRoute: typeof CompetitionsAiBuildathon2027SubmitRoute
+  LovableEmailEventsRoute: typeof LovableEmailEventsRoute
   ApiPublicHooksPublishScheduledRoute: typeof ApiPublicHooksPublishScheduledRoute
+  LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1492,11 +1519,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CompetitionsAiBuildathon2027SubmitRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/lovable/email/events': {
+      id: '/lovable/email/events'
+      path: '/lovable/email/events'
+      fullPath: '/lovable/email/events'
+      preLoaderRoute: typeof LovableEmailEventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/public/hooks/publish-scheduled': {
       id: '/api/public/hooks/publish-scheduled'
       path: '/api/public/hooks/publish-scheduled'
       fullPath: '/api/public/hooks/publish-scheduled'
       preLoaderRoute: typeof ApiPublicHooksPublishScheduledRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lovable/email/transactional/preview': {
+      id: '/lovable/email/transactional/preview'
+      path: '/lovable/email/transactional/preview'
+      fullPath: '/lovable/email/transactional/preview'
+      preLoaderRoute: typeof LovableEmailTransactionalPreviewRouteImport
       parentRoute: typeof rootRouteImport
     }
   }
@@ -1589,7 +1630,9 @@ const rootRouteChildren: RootRouteChildren = {
     CompetitionsAiBuildathon2027RulesRoute,
   CompetitionsAiBuildathon2027SubmitRoute:
     CompetitionsAiBuildathon2027SubmitRoute,
+  LovableEmailEventsRoute: LovableEmailEventsRoute,
   ApiPublicHooksPublishScheduledRoute: ApiPublicHooksPublishScheduledRoute,
+  LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

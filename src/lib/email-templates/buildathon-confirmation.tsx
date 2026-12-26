@@ -1,0 +1,12 @@
+import { Body, Button, Container, Head, Heading, Html, Preview, Section, Text } from '@react-email/components'
+import type { TemplateEntry } from './registry'
+
+interface Props { name?: string; registrationCode?: string; submissionCode?: string; title?: string; track?: string; submittedAt?: string }
+function Confirmation({ name = 'Participant', registrationCode = '', submissionCode = '', title = '', track = '', submittedAt = '' }: Props) {
+  return <Html lang="en"><Head /><Preview>Your Buildathon project is recorded. Keep your unique submission ID.</Preview><Body style={{ backgroundColor: '#ffffff', fontFamily: 'Arial, sans-serif', color: '#14213d' }}><Container style={{ maxWidth: '600px', padding: '32px 24px' }}>
+    <Text style={{ color: '#5145cd', fontSize: '12px', letterSpacing: '2px', fontWeight: 'bold' }}>NEXORAS AI BUILDATHON 2027</Text><Heading>Project submitted successfully</Heading><Text>Dear {name},</Text><Text>Congratulations! Your project has been successfully submitted for NEXORAS AI BUILDATHON 2027.</Text>
+    <Section style={{ backgroundColor: '#f4f3ff', borderRadius: '12px', padding: '18px' }}><Text>Participant Name: {name}<br />Registration ID: {registrationCode}<br />Unique Submission ID: {submissionCode}<br />Project Title: {title}<br />Competition Track: {track}<br />Submission Date: {submittedAt}</Text></Section>
+    <Text>Your project has been successfully recorded in our competition database. Our judging team will review eligible submissions according to the official competition judging criteria.</Text><Text>Use your Submission ID to track your project status through your Nexoras participant dashboard.</Text><Button href="https://nexoras.online/competitions/ai-buildathon-2027/submit" style={{ backgroundColor: '#5145cd', color: '#ffffff', borderRadius: '8px', padding: '13px 20px' }}>View my submission</Button><Text>Thank you for participating!</Text><Text>Best regards,<br />NEXORAS AI BUILDATHON 2027 Organizing Team<br />https://nexoras.online</Text>
+  </Container></Body></Html>
+}
+export const template = { component: Confirmation, subject: 'Project Submitted Successfully — Nexoras AI Buildathon 2027', displayName: 'Buildathon project confirmation', previewData: { name: 'Sample Participant', registrationCode: 'NXB27-SAMPLE', submissionCode: 'NXT-SUB-2027-000001', title: 'Study companion', track: 'AI App Building', submittedAt: '10 January 2027, 10:00 AM IST' } } satisfies TemplateEntry

@@ -64,6 +64,13 @@
       "when": 1798178959478,
       "tag": "0008_buildathon_project_submissions",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1798257491838,
+      "tag": "0009_buildathon_confirmation_tracking",
+      "breakpoints": true
     }
   ]
 }

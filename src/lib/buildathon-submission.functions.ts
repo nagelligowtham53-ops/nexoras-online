@@ -70,6 +70,10 @@ export const saveBuildathonSubmission = createServerFn({ method: "POST" }).middl
       if (saved.error?.message.includes("locked")) throw new Error("Reviewed projects are locked. Contact the organizer.");
       throw new Error("Your project could not be saved. Retry; the same entry keeps its submission ID.");
     }
+    if (data.final) {
+      const { sendBuildathonConfirmation } = await import("./buildathon-email.server");
+      await sendBuildathonConfirmation(saved.data.id);
+    }
     return saved.data;
   });
 
@@ -80,14 +84,25 @@ export const listBuildathonSubmissions = createServerFn({ method: "POST" }).midd
     if (role.error || !role.data) throw new Error("Organizer access required.");
     const result = await context.supabase.from("buildathon_submissions").select("*, buildathon_registrations(full_name,email,registration_code,track)", { count: "exact" }).order("created_at", { ascending: false }).order("id").range(data.page * 25, data.page * 25 + 24);
     if (result.error) throw new Error("Submissions could not be loaded.");
-    const rows = await Promise.all((result.data ?? []).map(async (row) => {
+    const rows = [];
+    for (const row of result.data ?? []) {
       const project = projectSchema.parse(row.project);
       const screenshots = await Promise.all(project.screenshots.map(async (path) => { const signed = await context.supabase.storage.from(SCREENSHOT_BUCKET).createSignedUrl(path, 600); return { path, url: signed.data?.signedUrl ?? "" }; }));
       const reviews = await context.supabase.from("buildathon_submission_reviews").select("status,note,created_at").eq("submission_id", row.id).order("created_at", { ascending: false }).limit(10);
       if (reviews.error) throw new Error("Review history could not be loaded.");
-      return { ...row, project, screenshots, reviews: reviews.data ?? [] };
-    }));
+      rows.push({ ...row, project, screenshots, reviews: reviews.data ?? [] });
+    }
     return { rows, total: result.count ?? 0 };
+  });
+
+export const retryBuildathonConfirmation = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])
+  .inputValidator((input: unknown) => z.object({ id: z.string().uuid() }).parse(input)).handler(async ({ context, data }) => {
+    setResponseHeader("Cache-Control", "private, no-store");
+    const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
+    if (role.error || !role.data) throw new Error("Organizer access required.");
+    const { sendBuildathonConfirmation } = await import("./buildathon-email.server");
+    await sendBuildathonConfirmation(data.id);
+    return { attempted: true };
   });
 
 export const reviewBuildathonSubmission = createServerFn({ method: "POST" }).middleware([requireSupabaseAuth])

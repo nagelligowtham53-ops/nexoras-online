@@ -246,6 +246,9 @@ export type Database = {
       buildathon_submissions: {
         Row: {
           created_at: string
+          email_attempted_at: string | null
+          email_message_id: string | null
+          email_sent_at: string | null
           email_status: string
           id: string
           project: NonNullable<Json>
@@ -261,6 +264,9 @@ export type Database = {
         ComputedFields: never
         Insert: {
           created_at?: string
+          email_attempted_at?: string | null
+          email_message_id?: string | null
+          email_sent_at?: string | null
           email_status?: string
           id?: string
           project: NonNullable<Json>
@@ -275,6 +281,9 @@ export type Database = {
         }
         Update: {
           created_at?: string
+          email_attempted_at?: string | null
+          email_message_id?: string | null
+          email_sent_at?: string | null
           email_status?: string
           id?: string
           project?: NonNullable<Json>
@@ -1717,6 +1726,32 @@ export type Database = {
           total: number
         }[]
       }
+      claim_buildathon_confirmation: {
+        Args: { p_id: string }
+        Returns: {
+          created_at: string
+          email_attempted_at: string | null
+          email_message_id: string | null
+          email_sent_at: string | null
+          email_status: string
+          id: string
+          project: NonNullable<Json>
+          registration_id: string
+          review_note: string
+          status: string
+          submission_code: string
+          submitted_at: string | null
+          updated_at: string
+          user_id: string
+          version: number
+        }
+        SetofOptions: {
+          from: "*"
+          to: "buildathon_submissions"
+          isOneToOne: true
+          isSetofReturn: false
+        }
+      }
       exam_chapter_counts: {
         Args: { p_classes?: number[]; p_exam: string }
         Returns: {
@@ -1901,6 +1936,9 @@ export type Database = {
         }
         Returns: {
           created_at: string
+          email_attempted_at: string | null
+          email_message_id: string | null
+          email_sent_at: string | null
           email_status: string
           id: string
           project: NonNullable<Json>
