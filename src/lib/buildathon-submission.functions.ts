@@ -9,6 +9,10 @@ export const getBuildathonSubmission = createServerFn({ method: "POST" }).middle
   const registration = await context.supabase.from("buildathon_registrations").select("*").eq("user_id", context.userId).maybeSingle();
   const submission = await context.supabase.from("buildathon_submissions").select("*").eq("user_id", context.userId).maybeSingle();
   if (registration.error || submission.error) throw new Error("Your project could not be loaded. Please retry.");
+  if (submission.data?.email_sent_at && !submission.data.email_message_id) {
+    const { refreshBuildathonEmailStatus } = await import('./buildathon-email.server')
+    await refreshBuildathonEmailStatus(submission.data.id)
+  }
   const parsed = submission.data ? projectSchema.safeParse(submission.data.project) : null;
   if (parsed && !parsed.success) throw new Error("The saved project needs organizer assistance.");
   const project = parsed?.success ? parsed.data : null;
@@ -100,7 +104,8 @@ export const retryBuildathonConfirmation = createServerFn({ method: "POST" }).mi
     setResponseHeader("Cache-Control", "private, no-store");
     const role = await context.supabase.rpc("has_role", { _user_id: context.userId, _role: "admin" });
     if (role.error || !role.data) throw new Error("Organizer access required.");
-    const { sendBuildathonConfirmation } = await import("./buildathon-email.server");
+    const { sendBuildathonConfirmation, refreshBuildathonEmailStatus } = await import("./buildathon-email.server");
+    await refreshBuildathonEmailStatus(data.id);
     await sendBuildathonConfirmation(data.id);
     return { attempted: true };
   });

@@ -1,6 +1,7 @@
 import { projectSchema } from './buildathon-submission'
 import { sendTemplateEmail } from './email-templates/send-email'
 import { listEmailLogs } from '@lovable.dev/email-js'
+import { findBuildathonConfirmationMessage } from './buildathon-email'
 
 // Per-event claim plus a permanent provider idempotency key protects concurrent retries.
 export async function sendBuildathonConfirmation(id: string) {
@@ -25,17 +26,24 @@ export async function sendBuildathonConfirmation(id: string) {
     else status = sent.reason === 'recipient_suppressed' ? 'Recipient suppressed' : 'Pending'
   } catch { /* Submission remains successful; organizer may retry the same logical email. */ }
   await supabaseAdmin.from('buildathon_submissions').update({ email_status: status, email_sent_at: sentAt, email_message_id: messageId }).eq('id', id).eq('email_status', 'Sending')
-  if (sentAt && !messageId) await refreshBuildathonEmailStatus(id)
+  if (sentAt && !messageId) await refreshBuildathonEmailStatus(id, registration.data?.email)
 }
 
-export async function refreshBuildathonEmailStatus(id: string) {
+export async function refreshBuildathonEmailStatus(id: string, recipient?: string) {
   try {
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
-    const row = await supabaseAdmin.from('buildathon_submissions').select('email_attempted_at,email_sent_at,email_message_id').eq('id', id).single()
+    const row = await supabaseAdmin.from('buildathon_submissions').select('email_attempted_at,email_sent_at,email_message_id,registration_id').eq('id', id).single()
     if (!row.data?.email_sent_at || row.data.email_message_id) return
-    const logs = await listEmailLogs({ tag: `buildathon-confirmation-${id}`, since: row.data.email_attempted_at ?? row.data.email_sent_at, limit: 20 }, { apiKey: process.env['LOVABLE_API_KEY']! })
-    const sent = logs.data.find((event) => event.event_type === 'sent' && event.message_id)
-    if (sent?.message_id) await supabaseAdmin.from('buildathon_submissions').update({ email_message_id: sent.message_id }).eq('id', id).is('email_message_id', null)
+    let email = recipient
+    if (!email) {
+      const registration = await supabaseAdmin.from('buildathon_registrations').select('email').eq('id', row.data.registration_id).single()
+      if (registration.error || !registration.data?.email) return
+      email = registration.data.email
+    }
+    const attemptedAt = row.data.email_attempted_at ?? row.data.email_sent_at
+    const logs = await listEmailLogs({ tag: 'buildathon-confirmation', recipient: email, event_type: 'sent', since: new Date(attemptedAt).toISOString(), limit: 20 }, { apiKey: process.env['LOVABLE_API_KEY']! })
+    const messageId = findBuildathonConfirmationMessage(logs.data, attemptedAt)
+    if (messageId) await supabaseAdmin.from('buildathon_submissions').update({ email_message_id: messageId }).eq('id', id).is('email_message_id', null)
   } catch { /* Delivery correlation may lag; never turn a recorded submission into an error. */ }
 }
 
