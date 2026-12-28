@@ -1,7 +1,7 @@
 import { projectSchema } from './buildathon-submission'
 import { sendTemplateEmail } from './email-templates/send-email'
 import { listEmailLogs } from '@lovable.dev/email-js'
-import { findBuildathonConfirmationMessage } from './buildathon-email'
+import { BUILDATHON_EMAIL_TAG, findBuildathonConfirmationMessage } from './buildathon-email'
 
 // Per-event claim plus a permanent provider idempotency key protects concurrent retries.
 export async function sendBuildathonConfirmation(id: string) {
@@ -18,7 +18,7 @@ export async function sendBuildathonConfirmation(id: string) {
     if (registration.error || !registration.data || !project.success || !submission.submitted_at) throw new Error('Missing saved confirmation data')
     const sent = await sendTemplateEmail('buildathon-confirmation', registration.data.email, {
       idempotencyKey: `buildathon-confirmation-${submission.id}`,
-      label: `buildathon-confirmation-${submission.id}`,
+      label: BUILDATHON_EMAIL_TAG,
       replyTo: 'nagelligowtham53@gmail.com',
       templateData: { name: registration.data.full_name, registrationCode: registration.data.registration_code, submissionCode: submission.submission_code, title: project.data.title, track: registration.data.track, submittedAt: `${new Date(submission.submitted_at).toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })} IST` },
     })
@@ -41,8 +41,8 @@ export async function refreshBuildathonEmailStatus(id: string, recipient?: strin
       email = registration.data.email
     }
     const attemptedAt = row.data.email_attempted_at ?? row.data.email_sent_at
-    const logs = await listEmailLogs({ tag: 'buildathon-confirmation', recipient: email, event_type: 'sent', since: new Date(attemptedAt).toISOString(), limit: 20 }, { apiKey: process.env['LOVABLE_API_KEY']! })
-    const messageId = findBuildathonConfirmationMessage(logs.data, attemptedAt)
+    const logs = await listEmailLogs({ tag: BUILDATHON_EMAIL_TAG, recipient: email, event_type: 'sent', since: new Date(attemptedAt).toISOString(), limit: 20 }, { apiKey: process.env['LOVABLE_API_KEY']! })
+    const messageId = findBuildathonConfirmationMessage(logs.data, attemptedAt, email)
     if (messageId) await supabaseAdmin.from('buildathon_submissions').update({ email_message_id: messageId }).eq('id', id).is('email_message_id', null)
   } catch { /* Delivery correlation may lag; never turn a recorded submission into an error. */ }
 }
